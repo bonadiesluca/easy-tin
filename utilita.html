@@ -1237,8 +1237,14 @@ addEventListener('hashchange',()=>run(decodeURIComponent(location.hash.slice(1))
 </script>
 
 <style id="easytin-contrasto">
+#easytin-logo .c{background:none!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
 :root{--mut:light-dark(#25352d,#c4d3ca)}
 @media not all and (prefers-color-scheme:dark){::placeholder{color:#5b6670;opacity:1}}
+#easytin-logo .in{background:transparent!important;box-shadow:none!important;border:0!important}
+@media (prefers-color-scheme:dark){.tab .ic,.tab .nb,.tab .tt,.in h2,.out h3[style],.out>h3,.in .u span{color:color-mix(in srgb,var(--tc,var(--pc)) 45%,#fff)}
+.in h2,.out h3[style],.out>h3,.in .u span{color:color-mix(in srgb,var(--pc) 45%,#fff)}
+.in label{color:color-mix(in srgb,var(--pc) 30%,#fff)}
+.par h3 b{color:color-mix(in srgb,var(--cc) 45%,#fff)}}
 </style>
-<script id="easytin-app" src="app.js?v=bc789d116c" data-p="utilita" data-v="bc789d116c" data-d="29/12/2026"></script></body>
+<script id="easytin-app" src="app.js?v=2b18cef044" data-p="utilita" data-v="2b18cef044" data-d="29/12/2026"></script></body>
 </html>

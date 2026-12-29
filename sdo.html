@@ -500,9 +500,14 @@ addEventListener('hashchange',()=>run(decodeURIComponent(location.hash.slice(1))
 </script>
 
 <style id="easytin-contrasto">
+#easytin-logo .c{background:none!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
 :root{--mut:light-dark(#27333e,#c6d1db)}
 .k9 .h .code{color:light-dark(#323d48,#c6d1db)}
 @media not all and (prefers-color-scheme:dark){::placeholder{color:#5b6670;opacity:1}}
+#easytin-logo .in{background:transparent!important;box-shadow:none!important;border:0!important}
+@media (prefers-color-scheme:dark){.in h2,details.more>summary{color:color-mix(in srgb,var(--pc) 45%,#fff)}
+.cand .code{color:color-mix(in srgb,var(--nc,var(--c10)) 45%,#fff)}
+.bd{color:color-mix(in srgb,var(--b,#667) 40%,#fff)}}
 </style>
-<script id="easytin-app" src="app.js?v=bc789d116c" data-p="sdo" data-v="bc789d116c" data-d="29/12/2026"></script></body>
+<script id="easytin-app" src="app.js?v=2b18cef044" data-p="sdo" data-v="2b18cef044" data-d="29/12/2026"></script></body>
 </html>
