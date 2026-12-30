@@ -1246,5 +1246,73 @@ addEventListener('hashchange',()=>run(decodeURIComponent(location.hash.slice(1))
 .in label{color:color-mix(in srgb,var(--pc) 30%,#fff)}
 .par h3 b{color:color-mix(in srgb,var(--cc) 45%,#fff)}}
 </style>
-<script id="easytin-app" src="app.js?v=a6473c3770" data-p="utilita" data-v="a6473c3770" data-d="29/12/2026"></script></body>
+
+<style id="easytin-telefono">
+#et-sez{display:none}
+.et-scorri{display:none}
+@media(max-width:700px){
+ body nav#nav,body nav.tabs:not(#tabs),body nav>#nav.wrap{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:visible;position:static;margin-inline:0;padding:12px}
+ body nav.tabs:not(#tabs){padding:16px 0 8px}
+ body nav:has(>#nav.wrap){position:static}
+ body nav#nav button,body nav.tabs:not(#tabs) button,body nav>#nav.wrap a{white-space:normal;min-width:0;min-height:52px;padding:8px 12px;border-radius:14px!important;text-align:left;line-height:1.25;font-size:15px;overflow-wrap:break-word}
+ body nav#nav button:not(.on){background:var(--panel,#fff);box-shadow:inset 0 0 0 1.5px #e2b48f}
+ body nav>#nav.wrap a{box-shadow:inset 0 0 0 1.5px var(--line);justify-content:space-between}
+ body nav.tabs:not(#tabs) button[data-v=em]{grid-column:1/-1;text-align:center;font-size:18px}
+ #et-sez.su{display:flex;align-items:center;gap:10px;position:fixed;left:0;right:0;top:var(--et-top,0px);z-index:60;padding:6px 12px;background:var(--et-paper,var(--card,var(--bg,#fff)));border-bottom:1px solid var(--line);box-shadow:0 8px 18px -14px rgba(0,0,0,.6);font:600 14px Lexend,sans-serif}
+ #et-sez select{flex:1;min-width:0;width:auto;min-height:44px;margin:0;font:600 15px Lexend,sans-serif;text-overflow:ellipsis}
+ .card.proposta td:first-child,.card.proposta th:first-child{position:sticky;left:0;z-index:1;background:#fff;box-shadow:inset -2px 0 0 #e2b48f}
+ .card.proposta th:first-child{background:#fdf6f0;box-shadow:inset -2px 0 0 #e2b48f}
+ .card.proposta td:first-child::before,.card.proposta th:first-child::before{content:'';position:absolute;top:0;bottom:0;right:100%;width:16px;background:#fff}
+ .nfg .scroll td:first-child,.nfg .scroll th:first-child{position:sticky;left:0;z-index:1;background:var(--et-paper,var(--bg));box-shadow:inset -2px 0 0 var(--line)}
+ #v-abx .v,#v-abx .v2{white-space:normal;overflow-wrap:anywhere;min-width:0}
+ details.nfg>summary{flex-wrap:wrap}
+ details.nfg>summary h2{max-width:calc(100% - 40px)}
+ .et-scorri{display:block;margin:8px 0 4px;font-weight:700;font-size:14px;color:inherit}
+}
+@media print{#et-sez.su,.et-scorri{display:none}}
+</style>
+<script id="easytin-telefono-js">
+/* Telefono: le sezioni sono tutte visibili in griglia; quando la griglia esce dallo schermo resta in alto un menu con le stesse voci. Le tabelle piu' larghe dello schermo lo dicono. Non tocca dati ne' calcoli. */
+(()=>{
+const mq=matchMedia('(max-width:700px)');
+const nav=document.querySelector('nav#nav,nav.tabs:not(#tabs),nav>#nav.wrap');
+const link=!!nav&&nav.classList.contains('wrap');
+const voci=()=>!nav?[]:[...nav.querySelectorAll('button,a')];
+const bar=document.createElement('div');bar.id='et-sez';
+bar.innerHTML='<label for="et-sez-s">'+(link?'Vai a':'Sezione')+'</label><select id="et-sez-s"></select>';
+if(nav)document.body.append(bar);const s=bar.querySelector('select');
+const attiva=v=>v.classList.contains('on')||v.getAttribute('aria-selected')==='true';
+const alto=()=>{const a=document.getElementById('et-app');return a&&!a.hidden?Math.max(0,a.getBoundingClientRect().bottom):0};
+function corrente(){const v=voci();if(!link)return v.findIndex(attiva);
+ let k=-1;v.forEach((a,i)=>{const t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.getBoundingClientRect().top<alto()+90)k=i});return k}
+let firma='';
+function aggiorna(){
+ if(!nav)return;
+ const v=voci(),f=v.map(x=>x.textContent+x.className.includes('off')).join('|');
+ if(f!==firma){firma=f;s.replaceChildren(...v.map((x,i)=>{const o=new Option(x.textContent.trim().replace(/\s+/g,' '),i);o.disabled=x.classList.contains('off');return o}))}
+ const h=alto();bar.style.setProperty('--et-top',h+'px');
+ document.documentElement.style.scrollPaddingTop=mq.matches?h+66+'px':'';
+ bar.classList.toggle('su',mq.matches&&nav.getBoundingClientRect().bottom<h);
+ if(document.activeElement!==s)s.selectedIndex=corrente();
+}
+s.addEventListener('change',()=>{const x=voci()[s.value];s.blur();if(!x)return;
+ if(link){const t=document.getElementById(x.getAttribute('href').slice(1));if(t)scrollTo({top:t.getBoundingClientRect().top+scrollY-alto()-70})}
+ else{x.click();scrollTo({top:nav.getBoundingClientRect().top+scrollY-alto()-8})}
+ aggiorna()});
+function tabelle(){document.querySelectorAll('table').forEach(t=>{
+ if(!t.offsetParent)return;
+ let c=t.parentElement;while(c&&c!==document.body&&!/auto|scroll/.test(getComputedStyle(c).overflowX))c=c.parentElement;
+ const largo=mq.matches&&c&&c!==document.body&&t.getBoundingClientRect().width>c.clientWidth+3;
+ const p=t.previousElementSibling,c0=p&&p.classList.contains('et-scorri');
+ if(largo&&!c0){const n=document.createElement('p');n.className='et-scorri';n.textContent='Tabella più larga dello schermo: scorri di lato →';t.before(n)}
+ else if(!largo&&c0)p.remove()})}
+let q=0;const presto=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;aggiorna()})};
+let w=0;const poi=()=>{clearTimeout(w);w=setTimeout(()=>{tabelle();aggiorna()},120)};
+addEventListener('scroll',presto,{passive:true});addEventListener('resize',poi);
+document.addEventListener('click',poi);document.addEventListener('toggle',poi,true);
+new MutationObserver(m=>{if(m.some(x=>!bar.contains(x.target)))poi()}).observe(document.body,{childList:true,subtree:true});
+poi();
+})();
+</script>
+<script id="easytin-app" src="app.js?v=88d319e67c" data-p="utilita" data-v="88d319e67c" data-d="30/12/2026"></script></body>
 </html>
